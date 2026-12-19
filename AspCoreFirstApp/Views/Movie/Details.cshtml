@@ -1,0 +1,80 @@
+@model AspCoreFirstApp.Models.Movie
+@{
+    ViewData["Title"] = "Détails du Film";
+}
+
+@section Styles {
+    <style>
+        .details-wrapper {
+            max-width: 720px;
+            margin: 2rem auto;
+        }
+        .details-wrapper h2 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+        .details-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 2rem;
+        }
+        .poster {
+            width: 160px;
+            height: 240px;
+            flex-shrink: 0;
+            border: 1px solid #dcdcdc;
+            border-radius: 8px;
+            padding: .5rem;
+            font-size: .8rem;
+            color: #6c757d;
+            background: #fff;
+        }
+        .info-card {
+            flex: 1;
+            border: 1px solid #dcdcdc;
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, .04);
+        }
+        .info-card dl {
+            display: grid;
+            grid-template-columns: max-content 1fr;
+            column-gap: .5rem;
+            row-gap: .4rem;
+            margin: 0;
+        }
+        .info-card dt { font-weight: 700; }
+        .info-card dd { margin: 0; }
+        .details-links { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 1.25rem; font-size: .9rem; }
+    </style>
+}
+
+<div class="details-wrapper">
+    <h2>Détails du Film</h2>
+
+    <div class="details-row">
+        <div class="poster">@Model.Name</div>
+
+        <div class="info-card">
+            <dl>
+                <dt>ID :</dt>
+                <dd>@Model.Id</dd>
+                <dt>@Html.DisplayNameFor(m => m.Name) :</dt>
+                <dd>@Model.Name</dd>
+                <dt>@Html.DisplayNameFor(m => m.GenreId) :</dt>
+                <dd>@Model.Genre?.Name</dd>
+                <dt>@Html.DisplayNameFor(m => m.IsAvailable) :</dt>
+                <dd>@(Model.IsAvailable ? "Oui" : "Non (loué)")</dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="details-links">
+        <a asp-controller="Movie" asp-action="Index">&larr; Retour à la liste</a>
+        <a asp-controller="Movie" asp-action="Edit" asp-route-id="@Model.Id">Modifier</a>
+        <a asp-controller="Movie" asp-action="Delete" asp-route-id="@Model.Id">Supprimer</a>
+        <a asp-controller="Review" asp-action="Index" asp-route-id="@Model.Id">Avis (MongoDB)</a>
+        <a asp-controller="MovieCustomer" asp-action="Index" asp-route-id="@Model.Id">Clients qui louent ce film</a>
+    </div>
+</div>
