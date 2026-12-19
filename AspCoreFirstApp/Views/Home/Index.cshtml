@@ -1,0 +1,40 @@
+﻿@{
+    ViewData["Title"] = "TP1 - ASP.NET Core MVC";
+}
+
+@section Styles {
+    <style>
+        .tp-home { max-width: 760px; margin: 2rem auto; }
+        .tp-home h1 { font-size: 1.8rem; margin-bottom: .25rem; }
+        .tp-home .lead { color: #6c757d; margin-bottom: 1.5rem; }
+        .tp-home table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+        .tp-home th, .tp-home td { padding: .55rem .75rem; border-bottom: 1px solid #e9ecef; text-align: left; }
+        .tp-home th { font-size: .8rem; text-transform: uppercase; color: #6c757d; }
+        .tp-home td:first-child { white-space: nowrap; font-weight: 600; }
+        .tp-home code { font-size: .85rem; }
+        .tp-home .ko { color: #b02a37; }
+    </style>
+}
+
+<div class="tp-home">
+    <h1>TP1 &mdash; ASP.NET Core MVC et routage</h1>
+    <p class="lead">Liens de test pour chaque partie du TP.</p>
+
+    <table>
+        <thead>
+            <tr><th>Partie</th><th>URL</th><th>Résultat attendu</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>III-IV</td><td><a href="/Movie/Index"><code>/Movie/Index</code></a></td><td>Liste des films (vue Razor)</td></tr>
+            <tr><td>V</td><td><a href="/Movie/Edit/1"><code>/Movie/Edit/1</code></a></td><td>Test Id 1</td></tr>
+            <tr><td>Q1</td><td><a href="/Movie/released/2020/03"><code>/Movie/released/2020/03</code></a></td><td>Films sortis en 03/2020</td></tr>
+            <tr><td>Q2</td><td><a href="/Movie/released/2020"><code>/Movie/released/2020</code></a></td><td>month optionnel : tous les mois de 2020</td></tr>
+            <tr><td>Q3</td><td><a href="/Movie/released/2020/13"><code>/Movie/released/2020/13</code></a></td><td class="ko">404 (mois hors 1..12)</td></tr>
+            <tr><td>Q3</td><td><a href="/Movie/released/20/03"><code>/Movie/released/20/03</code></a></td><td class="ko">404 (année sur 2 chiffres)</td></tr>
+            <tr><td>Q5</td><td><a href="/MovieCustomer/Index/1"><code>/MovieCustomer/Index/1</code></a></td><td>Film + clients (ViewModel)</td></tr>
+            <tr><td>Q6</td><td><a href="/MovieCustomer/CustomerDetails/2"><code>/MovieCustomer/CustomerDetails/2</code></a></td><td>Sarra Trabelsi</td></tr>
+            <tr><td>Q6</td><td><a href="/MovieCustomer/CustomerDetails/99"><code>/MovieCustomer/CustomerDetails/99</code></a></td><td>Client introuvable</td></tr>
+            <tr><td>Q7</td><td><a href="/Movie/Details/1"><code>/Movie/Details/1</code></a></td><td>Détails du film</td></tr>
+        </tbody>
+    </table>
+</div>

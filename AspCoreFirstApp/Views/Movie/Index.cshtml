@@ -1,0 +1,83 @@
+@model IEnumerable<AspCoreFirstApp.Models.Movie>
+@{
+    ViewData["Title"] = "Liste des Films";
+}
+
+@section Styles {
+    <style>
+        .movies-wrapper {
+            max-width: 720px;
+            margin: 2rem auto;
+        }
+        .movies-wrapper h2 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+        .movies-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .95rem;
+        }
+        .movies-table th {
+            text-align: left;
+            font-size: .8rem;
+            font-weight: 600;
+            padding: .6rem 1rem;
+            border-bottom: 2px solid #dee2e6;
+        }
+        .movies-table td {
+            padding: 1rem;
+            vertical-align: middle;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .movies-table tbody tr:nth-child(odd) { background-color: #f1f1f1; }
+        .movies-table tbody tr:hover { background-color: #e7f1ff; }
+        .movies-table td.col-id { width: 60px; }
+        .movies-table td.col-img { width: 110px; }
+        .movies-table a { text-decoration: none; }
+        .movies-table a:hover { text-decoration: underline; }
+        .thumb {
+            width: 48px;
+            height: 64px;
+            border: 1px solid #dcdcdc;
+            border-radius: 6px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #9aa5b1;
+        }
+        .movie-actions { font-size: .8rem; margin-left: .5rem; color: #6c757d; }
+    </style>
+}
+
+<div class="movies-wrapper">
+    <h2>Liste des Films</h2>
+
+    <table class="movies-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Image</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="col-id">@item.Id</td>
+                    <td>
+                        <a asp-controller="Movie" asp-action="Details" asp-route-id="@item.Id">@item.Name</a>
+                        <a class="movie-actions" asp-controller="MovieCustomer" asp-action="Index" asp-route-id="@item.Id">(clients)</a>
+                    </td>
+                    <td class="col-img">
+                        <div class="thumb" title="@item.Name">@item.Name?.Substring(0, 1)</div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
