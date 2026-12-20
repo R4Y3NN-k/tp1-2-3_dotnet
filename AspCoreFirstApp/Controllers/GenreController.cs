@@ -13,7 +13,7 @@ namespace AspCoreFirstApp.Controllers
         public GenreController(ApplicationDbContext db) => _db = db;
     
         public async Task<IActionResult> Index()
-            => View(await _db.Genres.AsNoTracking().ToListAsync());
+            => View(await _db.Genres.AsNoTracking().OrderBy(g => g.Name).ToListAsync());
 
         
         public IActionResult Create() => View();

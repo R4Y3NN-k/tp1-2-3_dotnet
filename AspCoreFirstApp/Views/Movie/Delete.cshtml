@@ -37,7 +37,7 @@
 
     <form asp-action="Delete" asp-route-id="@Model.Id">
         <input type="hidden" asp-for="Id" />
-        <input type="submit" value="Supprimer" class="btn btn-danger" /> |
-        <a asp-action="Index">Retour à la liste</a>
+        <input type="submit" value="Supprimer" class="btn btn-danger" />
+        <a class="btn btn-primary btn-sm" asp-action="Index">Retour à la liste</a>
     </form>
 </div>

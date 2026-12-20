@@ -115,9 +115,9 @@
                     </td>
                     <td><span class="badge-genre">@item.Genre?.Name</span></td>
                     <td class="col-actions">
-                        <a asp-action="Edit" asp-route-id="@item.Id">Modifier</a> |
-                        <a asp-action="Details" asp-route-id="@item.Id">Détails</a> |
-                        <a asp-action="Delete" asp-route-id="@item.Id">Supprimer</a>
+                        <a class="btn btn-primary btn-sm" asp-action="Edit" asp-route-id="@item.Id">Modifier</a>
+                        <a class="btn btn-primary btn-sm" asp-action="Details" asp-route-id="@item.Id">Détails</a>
+                        <a class="btn btn-primary btn-sm" asp-action="Delete" asp-route-id="@item.Id">Supprimer</a>
                     </td>
                 </tr>
             }

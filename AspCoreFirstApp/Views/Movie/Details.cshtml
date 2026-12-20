@@ -152,10 +152,10 @@
     </div>
 
     <div class="details-links">
-        <a asp-controller="Movie" asp-action="Index">&larr; Retour à la liste</a>
-        <a asp-controller="Movie" asp-action="Edit" asp-route-id="@movie.Id">Modifier</a>
-        <a asp-controller="Movie" asp-action="Delete" asp-route-id="@movie.Id">Supprimer</a>
-        <a asp-controller="MovieCustomer" asp-action="Index" asp-route-id="@movie.Id">Clients qui louent ce film</a>
+        <a class="btn btn-primary btn-sm" asp-controller="Movie" asp-action="Index">&larr; Retour à la liste</a>
+        <a class="btn btn-primary btn-sm" asp-controller="Movie" asp-action="Edit" asp-route-id="@movie.Id">Modifier</a>
+        <a class="btn btn-primary btn-sm" asp-controller="Movie" asp-action="Delete" asp-route-id="@movie.Id">Supprimer</a>
+        <a class="btn btn-primary btn-sm" asp-controller="MovieCustomer" asp-action="Index" asp-route-id="@movie.Id">Clients qui louent ce film</a>
     </div>
 </div>
 
